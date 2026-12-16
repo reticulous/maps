@@ -1540,11 +1540,14 @@ void MapsApp::onClose() {
 /* ─────────────── CLI + settings ─────────────── */
 
 static void cliMaps(const char* args) {
-    if (args && strcmp(args, "help") == 0) { cliPrintf("%-*s map status; center to recentre on GPS\n", CLI_HELP_COL, "maps [center]"); return; }
+    if (args && strcmp(args, "help") == 0) { cliPrintf("%-*s map status; center recentres on GPS; wp waypoints\n", CLI_HELP_COL, "maps [...]"); return; }
     if (args && cliWantsHelp(args)) {
-        cliPrintf("%-*s map status\n",        CLI_HELP_COL, "maps");
-        cliPrintf("%-*s recentre on GPS\n",   CLI_HELP_COL, "maps center");
-        cliPrintf("%-*s list / add at view centre / delete waypoints\n", CLI_HELP_COL, "maps wp [add|del <name>]");
+        cliPrintf("usage: maps [center | wp [add <name> | del <name>]]\n");
+        cliPrintf("  (none)          state, sd, zoom, follow/pan, tiledir, GPS and view centres\n");
+        cliPrintf("  center          recentre on the GPS fix\n");
+        cliPrintf("  wp              list waypoints\n");
+        cliPrintf("  wp add <name>   save a waypoint at the view centre (Maps must be open)\n");
+        cliPrintf("  wp del <name>   delete a waypoint\n");
         return;
     }
     if (args && strncmp(args, "wp", 2) == 0 && (args[2] == 0 || args[2] == ' ')) {
